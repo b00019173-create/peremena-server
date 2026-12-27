@@ -117,7 +117,7 @@ public class NetServer {
         c.ws = true;
         synchronized (this) { if (conns.size() >= MAX_CLIENTS) { c.close(); return; } conns.add(c); }
         try {
-            s.setSoTimeout(80000);
+            s.setSoTimeout(30000); // приложение шлёт «P» каждые 5 секунд
             thread("srv-write", c::writeLoop);
             c.wsLoop(in);
         } catch (Exception ignored) {
